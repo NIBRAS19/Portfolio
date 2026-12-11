@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Case Study — Nibras</title>
+  <meta name="description" content="Engineering case study by Nibras — the problem, the build, what could break, and how it was secured." />
+  <meta name="theme-color" content="#06070b" />
+  <link rel="canonical" href="https://nibras19.github.io/case-study.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306070b'/%3E%3Cpath d='M18 46V18h5l18 19V18h5v28h-5L23 27v19z' fill='%2344b8ff'/%3E%3C/svg%3E" />
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () { document.documentElement.classList.remove('is-loading'); var p = document.getElementById('preloader'); if (p) p.remove(); }, 5000);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body data-page="case">
+  <!-- Short page-transition curtain -->
+  <div class="preloader preloader-mini" id="preloader" aria-hidden="true">
+    <div class="pl-mini mono"><span class="c-cyan">nibras@uae</span><span class="c-dim">:~$</span> <span id="pl-mini-cmd">open case-study</span><span class="caret"></span></div>
+    <div class="pl-bar"><span id="pl-bar"></span></div>
+  </div>
+
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
+
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav-logo" data-magnetic aria-label="Nibras — home">
+      <span class="logo-mark"><span>N</span></span>
+      <span class="logo-word">NIBRAS<span class="logo-caret">_</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#about" class="nav-link"><span class="roll" data-text="About"><span>About</span></span></a>
+      <a href="index.html#work" class="nav-link"><span class="roll" data-text="Work"><span>Work</span></span></a>
+      <a href="index.html#approach" class="nav-link"><span class="roll" data-text="Approach"><span>Approach</span></span></a>
+      <a href="index.html#security" class="nav-link"><span class="roll" data-text="Security"><span>Security</span></span></a>
+      <a href="index.html#contact" class="nav-link"><span class="roll" data-text="Contact"><span>Contact</span></span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="nav-clock mono"><span class="status-dot"></span>AUH <span class="js-clock">--:--</span></div>
+      <button class="sound-btn mono" id="sound-btn" aria-pressed="false" aria-label="Toggle sound effects" data-cursor="Sound">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-text">SFX OFF</span>
+      </button>
+      <a href="index.html#contact" class="btn btn-sm btn-primary nav-cta" data-magnetic><span class="roll" data-text="Let's talk"><span>Let's talk</span></span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" inert>
+    <nav class="menu-links" aria-label="Mobile">
+      <a href="index.html#about" class="menu-link"><span class="mono">01</span><span class="menu-text">About</span></a>
+      <a href="index.html#work" class="menu-link"><span class="mono">02</span><span class="menu-text">Work</span></a>
+      <a href="index.html#approach" class="menu-link"><span class="mono">03</span><span class="menu-text">Approach</span></a>
+      <a href="index.html#security" class="menu-link"><span class="mono">04</span><span class="menu-text">Security</span></a>
+      <a href="index.html#contact" class="menu-link"><span class="mono">05</span><span class="menu-text">Contact</span></a>
+    </nav>
+    <div class="menu-foot mono">
+      <a href="mailto:nibrasofficial.dev@gmail.com" class="js-email">nibrasofficial.dev@gmail.com</a>
+      <a href="https://github.com/NIBRAS19" target="_blank" rel="noreferrer" class="js-github">GitHub ↗</a>
+    </div>
+  </div>
+
+  <!-- Rendered from data.js by app.js -->
+  <main id="case-root"></main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top mono">
+        <div class="footer-status">
+          <span class="c-cyan">nibras@uae</span><span class="c-dim">:~$</span> <span>status --runtime</span>
+          <span class="footer-pill"><span class="status-dot"></span>OPEN TO FULL-TIME ROLES</span>
+        </div>
+        <button class="to-top" id="to-top" type="button" data-magnetic="0.25" data-sfx="click">
+          <span>Back to top</span><i class="to-top-icon">↑</i>
+        </button>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" aria-label="Nibras — home">
+            <span class="logo-mark"><span>N</span></span>
+            <span class="logo-word">NIBRAS<span class="logo-caret">_</span></span>
+          </a>
+          <p class="footer-bio">Full-Stack Software, AI &amp; Security Engineer based in Abu Dhabi — building, deploying, integrating, and securing real-world software systems.</p>
+          <div class="footer-cycle mono">
+            <span>BUILD</span><i>→</i><span>DEPLOY</span><i>→</i><span>TEST</span><i>→</i><span class="c-red">BREAK</span><i>→</i><span class="c-mint">SECURE</span><i>→</i><span class="c-cyan">IMPROVE</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading mono">// 01 · Navigation</p>
+          <ul class="footer-links">
+            <li><a href="index.html#about"><span class="mono">01</span><span>About</span></a></li>
+            <li><a href="index.html#work"><span class="mono">02</span><span>Featured Work</span></a></li>
+            <li><a href="index.html#approach"><span class="mono">03</span><span>FDE Approach</span></a></li>
+            <li><a href="index.html#security"><span class="mono">04</span><span>Security Lab</span></a></li>
+            <li><a href="index.html#contact"><span class="mono">05</span><span>Contact</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading mono">// 02 · Case Studies</p>
+          <ul class="footer-links">
+            <li><a href="case-study.html?p=secure-ai-agent-platform"><span>Secure AI Agent Platform</span><i class="arrow">↗</i></a></li>
+            <li><a href="case-study.html?p=api-security-scanner"><span>API Security Scanner</span><i class="arrow">↗</i></a></li>
+            <li><a href="case-study.html?p=secure-ci-cd-pipeline"><span>Secure CI/CD Pipeline</span><i class="arrow">↗</i></a></li>
+            <li><a href="case-study.html?p=business-automation-platform"><span>Business Automation Platform</span><i class="arrow">↗</i></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading mono">// 03 · Channels</p>
+          <ul class="footer-links">
+            <li><a href="mailto:nibrasofficial.dev@gmail.com" class="js-email"><span>nibrasofficial.dev@gmail.com</span><i class="arrow">↗</i></a></li>
+            <li><a href="https://github.com/NIBRAS19" target="_blank" rel="noreferrer" class="js-github"><span>GitHub · @NIBRAS19</span><i class="arrow">↗</i></a></li>
+            <li><a href="https://www.linkedin.com/in/nibraskdev" target="_blank" rel="noreferrer" class="js-linkedin"><span>LinkedIn Profile</span><i class="arrow">↗</i></a></li>
+            <li><a href="assets/Nibras-Resume.pdf" download class="js-resume"><span>Download Résumé (PDF)</span><i class="arrow">↓</i></a></li>
+          </ul>
+          <div class="footer-clock mono">
+            <span class="c-dim">LOCAL TIME</span>
+            <span>Abu Dhabi · <strong class="js-clock">--:--</strong> GST</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-word" aria-hidden="true" data-split>NIBRAS</div>
+
+      <div class="footer-bottom mono">
+        <span>© <span id="year"></span> Nibras · All rights reserved</span>
+        <span class="footer-telemetry"><i class="status-dot"></i>SECURITY CONTROLS: ENABLED</span>
+        <span>Built with HTML, CSS, GSAP &amp; Three.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
+

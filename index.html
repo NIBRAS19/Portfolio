@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nibras — Software, AI &amp; Security Engineer</title>
+  <meta name="description" content="Nibras — Full-Stack Software &amp; AI Engineer, Forward Deployed Engineer, and cybersecurity-focused engineer based in Abu Dhabi. Open to full-time roles." />
+  <meta name="keywords" content="Nibras, Full Stack Developer, AI Engineer, Forward Deployed Engineer, DevSecOps, Application Security, AI Security, Abu Dhabi, UAE" />
+  <meta name="author" content="Nibras" />
+  <meta name="theme-color" content="#06070b" />
+  <link rel="canonical" href="https://nibras19.github.io/" />
+  <meta property="og:title" content="Nibras — Software, AI &amp; Security Engineer" />
+  <meta property="og:description" content="Building, deploying, integrating, and securing real-world software and AI systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nibras19.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306070b'/%3E%3Cpath d='M18 46V18h5l18 19V18h5v28h-5L23 27v19z' fill='%2344b8ff'/%3E%3C/svg%3E" />
+
+  <script>
+    document.documentElement.classList.add('js');
+    // Fail-safe: never leave the preloader on screen if a CDN fails.
+    setTimeout(function () {
+      var p = document.getElementById('preloader');
+      if (p && document.documentElement.classList.contains('is-loading')) { p.remove(); document.documentElement.classList.remove('is-loading'); }
+    }, 7000);
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nibras",
+    "jobTitle": "Full-Stack Software & AI Engineer",
+    "email": "mailto:nibrasofficial.dev@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Abu Dhabi", "addressCountry": "AE" },
+    "sameAs": ["https://github.com/NIBRAS19", "https://www.linkedin.com/in/nibraskdev"]
+  }
+  </script>
+</head>
+
+<body data-page="home">
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pl-top mono">
+      <span>NIBRAS.RUNTIME</span>
+      <span>ABU DHABI · UAE</span>
+    </div>
+    <div class="pl-lines mono" id="pl-lines"></div>
+    <div class="pl-bottom">
+      <div class="pl-count"><span id="pl-num">0</span><small>%</small></div>
+      <div class="pl-label mono">BUILD → DEPLOY → TEST → BREAK → SECURE → IMPROVE</div>
+    </div>
+    <div class="pl-bar"><span id="pl-bar"></span></div>
+  </div>
+
+  <!-- ============ AMBIENT LAYERS ============ -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"><span class="cursor-label"></span></div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav-logo" data-magnetic aria-label="Nibras — back to top">
+      <span class="logo-mark"><span>N</span></span>
+      <span class="logo-word">NIBRAS<span class="logo-caret">_</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about" class="nav-link" data-sfx="hover"><span class="roll" data-text="About"><span>About</span></span></a>
+      <a href="#work" class="nav-link" data-sfx="hover"><span class="roll" data-text="Work"><span>Work</span></span></a>
+      <a href="#approach" class="nav-link" data-sfx="hover"><span class="roll" data-text="Approach"><span>Approach</span></span></a>
+      <a href="#security" class="nav-link" data-sfx="hover"><span class="roll" data-text="Security"><span>Security</span></span></a>
+      <a href="#contact" class="nav-link" data-sfx="hover"><span class="roll" data-text="Contact"><span>Contact</span></span></a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="nav-clock mono" title="Local time in Abu Dhabi"><span class="status-dot"></span>AUH <span class="js-clock">--:--</span></div>
+      <button class="sound-btn mono" id="sound-btn" aria-pressed="false" aria-label="Toggle sound effects" data-cursor="Sound">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-text">SFX OFF</span>
+      </button>
+      <a href="#contact" class="btn btn-sm btn-primary nav-cta" data-magnetic><span class="roll" data-text="Let's talk"><span>Let's talk</span></span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="menu" id="menu" aria-hidden="true" inert>
+    <nav class="menu-links" aria-label="Mobile">
+      <a href="#about" class="menu-link"><span class="mono">01</span><span class="menu-text">About</span></a>
+      <a href="#work" class="menu-link"><span class="mono">02</span><span class="menu-text">Work</span></a>
+      <a href="#approach" class="menu-link"><span class="mono">03</span><span class="menu-text">Approach</span></a>
+      <a href="#security" class="menu-link"><span class="mono">04</span><span class="menu-text">Security</span></a>
+      <a href="#contact" class="menu-link"><span class="mono">05</span><span class="menu-text">Contact</span></a>
+    </nav>
+    <div class="menu-foot mono">
+      <a href="mailto:nibrasofficial.dev@gmail.com" class="js-email">nibrasofficial.dev@gmail.com</a>
+      <a href="https://github.com/NIBRAS19" target="_blank" rel="noreferrer" class="js-github">GitHub ↗</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-top mono">
+        <div class="hero-cmd"><span class="c-cyan">nibras@uae</span><span class="c-dim">:~$</span> <span id="hero-command"></span><span class="caret"></span></div>
+        <div class="hero-open"><span class="status-dot"></span>Open to full-time roles</div>
+      </div>
+
+      <h1 class="hero-title" id="hero-title" aria-label="I build. I deploy. I secure.">
+        <span class="line"><span class="line-inner" data-split>I BUILD.</span></span>
+        <span class="line"><span class="line-inner c-cyan" data-split>I DEPLOY.</span></span>
+        <span class="line"><span class="line-inner outline" data-split>I SECURE.</span></span>
+      </h1>
+
+      <div class="hero-bottom">
+        <div class="hero-intro">
+          <p class="hero-roles mono" id="hero-roles">Full-Stack Software Engineer · AI Engineer · Forward Deployed Engineer</p>
+          <p class="hero-lead">Building, deploying, integrating, and securing real-world software and AI systems — from the first requirement to what happens after launch.</p>
+          <div class="hero-ctas">
+            <a href="#work" class="btn btn-primary" data-magnetic data-sfx="click"><span class="roll" data-text="View my work"><span>View my work</span></span><span class="arrow">↘</span></a>
+            <a href="#contact" class="btn btn-ghost" data-magnetic data-sfx="click"><span class="roll" data-text="Hire me"><span>Hire me</span></span><span class="arrow">↗</span></a>
+            <a href="assets/Nibras-Resume.pdf" class="btn btn-text js-resume" download data-sfx="click"><span class="roll" data-text="Download résumé"><span>Download résumé</span></span><span class="arrow">↓</span></a>
+          </div>
+        </div>
+
+        <aside class="hero-status window spotlight mono" aria-label="Runtime status">
+          <div class="hs-head"><span>RUNTIME STATUS</span><span class="hs-pill"><span class="status-dot"></span>READY</span></div>
+          <div class="hs-grid">
+            <div><strong>01</strong><span>PRODUCTS</span></div>
+            <div><strong>02</strong><span>AI SYSTEMS</span></div>
+            <div><strong>03</strong><span>SECURITY</span></div>
+            <div><strong>04</strong><span>DEPLOYMENT</span></div>
+          </div>
+          <div class="hs-row"><span class="c-dim">stack</span><span>Next.js · Django · Laravel · AWS</span></div>
+          <div class="hs-row"><span class="c-dim">focus</span><span>Software + AI + Security</span></div>
+          <div class="hs-row"><span class="c-dim">base</span><span>Abu Dhabi · <span class="js-clock">--:--</span> GST</span></div>
+        </aside>
+      </div>
+
+      <div class="hero-scroll mono" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-label="Engineering lifecycle">
+      <div class="marquee-row" data-dir="1">
+        <div class="marquee-inner">
+          <span class="mq-item">Build</span><span class="mq-sep">→</span>
+          <span class="mq-item">Deploy</span><span class="mq-sep">→</span>
+          <span class="mq-item">Test</span><span class="mq-sep">→</span>
+          <span class="mq-item mq-red">Break</span><span class="mq-sep">→</span>
+          <span class="mq-item mq-mint">Secure</span><span class="mq-sep">→</span>
+          <span class="mq-item">Improve</span><span class="mq-sep">→</span>
+        </div>
+      </div>
+      <div class="marquee-row alt" data-dir="-1">
+        <div class="marquee-inner">
+          <span class="mq-item">Full-Stack Products <small>01</small></span><span class="mq-sep">✦</span>
+          <span class="mq-item">AI &amp; Automation <small>02</small></span><span class="mq-sep">✦</span>
+          <span class="mq-item">Cloud &amp; DevOps <small>03</small></span><span class="mq-sep">✦</span>
+          <span class="mq-item">Application Security <small>04</small></span><span class="mq-sep">✦</span>
+          <span class="mq-item">Forward Deployed <small>05</small></span><span class="mq-sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="kicker mono"><span>01</span><em class="kl">About</em></p>
+        <h2 id="about-title" class="statement" data-words>Engineering that starts with the problem — not the framework.</h2>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p data-reveal>I'm a <strong>Full-Stack Software &amp; AI Engineer</strong> and <strong>Forward Deployed Engineer</strong> based in Abu Dhabi, focused on building, deploying, integrating, and securing real-world software systems.</p>
+            <p data-reveal>I work across the complete lifecycle: understanding business requirements, designing architecture, building products, integrating AI and third-party systems, deploying infrastructure, and improving what happens after launch.</p>
+            <p data-reveal>My current cybersecurity focus is <strong>Application Security, API Security, Secure SDLC, Threat Modeling, DevSecOps, Cloud Security and AI Security</strong>. My software background helps me understand how systems are built — and where they can fail or be attacked.</p>
+            <div class="pills" data-reveal>
+              <span class="pill">Full-Stack</span><span class="pill">AI Engineering</span><span class="pill">Forward Deployed</span>
+              <span class="pill">Application Security</span><span class="pill">DevSecOps</span><span class="pill">Cloud</span>
+            </div>
+          </div>
+
+          <div class="window code-card tilt spotlight" data-reveal>
+            <div class="win-bar"><i></i><i></i><i></i><span>engineering.log</span><b class="win-live">● live</b></div>
+<pre class="code"><code><span class="code-line"><span class="tk">const</span> <span class="tv">approach</span> = [</span><span class="code-line">  <span class="ts">"understand"</span>,</span><span class="code-line">  <span class="ts">"architect"</span>,</span><span class="code-line">  <span class="ts">"build"</span>,</span><span class="code-line">  <span class="ts">"integrate"</span>,</span><span class="code-line">  <span class="ts">"deploy"</span>,</span><span class="code-line">  <span class="ts">"test"</span>,</span><span class="code-line">  <span class="ts">"secure"</span>,</span><span class="code-line">  <span class="ts">"improve"</span></span><span class="code-line">];</span><span class="code-line"> </span><span class="code-line"><span class="tk">return</span> approach.<span class="tv">join</span>(<span class="ts">" → "</span>);</span></code></pre>
+            <div class="code-out mono"><span class="c-dim">›</span> <span id="code-output"></span><span class="caret caret-sm"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAPABILITIES ============ -->
+    <section class="section caps" aria-label="Capabilities">
+      <div class="wrap">
+        <div class="caps-grid">
+          <article class="cap-card tilt spotlight" data-reveal>
+            <div class="cap-top mono"><span>01</span><span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg></span></div>
+            <h3>Full-Stack Engineering</h3>
+            <p>End-to-end web platforms, APIs, data models, authentication and production deployments.</p>
+            <div class="cap-stack mono">Next.js · React · Django · Laravel</div>
+          </article>
+          <article class="cap-card tilt spotlight" data-reveal>
+            <div class="cap-top mono"><span>02</span><span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="10" y="10" width="4" height="4"/></svg></span></div>
+            <h3>AI Engineering</h3>
+            <p>Production-minded AI integrations, RAG pipelines, agent workflows and business automation.</p>
+            <div class="cap-stack mono">LLMs · LangChain · RAG · Vector DBs</div>
+          </article>
+          <article class="cap-card tilt spotlight" data-reveal>
+            <div class="cap-top mono"><span>03</span><span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></span></div>
+            <h3>Forward Deployed</h3>
+            <p>Translate ambiguous requirements into shipped solutions while staying close to users and business outcomes.</p>
+            <div class="cap-stack mono">Discovery · Build · Integrate · Iterate</div>
+          </article>
+          <article class="cap-card tilt spotlight" data-reveal>
+            <div class="cap-top mono"><span>04</span><span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+            <h3>Security</h3>
+            <p>Applying security thinking to applications, APIs, cloud infrastructure, CI/CD pipelines and AI systems.</p>
+            <div class="cap-stack mono">OWASP · AppSec · DevSecOps · AI Security</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK (horizontal) ============ -->
+    <section id="work" class="work" aria-labelledby="work-title">
+      <div class="work-pin">
+        <div class="work-track" id="work-track">
+          <div class="work-intro">
+            <p class="kicker mono"><span>02</span><em class="kl">Featured Work</em></p>
+            <h2 id="work-title" class="section-title" data-split-words>Proof over promises.</h2>
+            <p class="section-copy">Real engineering case studies — what the problem was, what I built, what could break, and how I secured it.</p>
+            <div class="work-hint mono"><span>Scroll</span><i></i><span>04 projects</span></div>
+          </div>
+          <!-- Featured projects are rendered from data.js -->
+          <div class="work-end">
+            <p class="mono c-dim">// end of featured work</p>
+            <h3 class="section-title sm">Like what you see?<br /><span class="c-cyan">Let's build the next one.</span></h3>
+            <div class="work-end-ctas">
+              <a href="#contact" class="btn btn-primary" data-magnetic data-sfx="click"><span class="roll" data-text="Start a conversation"><span>Start a conversation</span></span><span class="arrow">↗</span></a>
+              <a href="https://github.com/NIBRAS19" target="_blank" rel="noreferrer" class="btn btn-ghost js-github" data-magnetic data-sfx="click"><span class="roll" data-text="Explore GitHub"><span>Explore GitHub</span></span><span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="work-progress" aria-hidden="true"><span id="work-progress"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ MORE WORK ============ -->
+    <section class="section more-work" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="more-head">
+          <p class="kicker mono"><span>02.1</span><em class="kl">More projects</em></p>
+          <h2 id="more-title" class="section-title sm" data-split-words>More things I've shipped.</h2>
+        </div>
+        <div class="mini-list" id="mini-list"><!-- rendered from data.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ APPROACH ============ -->
+    <section id="approach" class="section approach" aria-labelledby="approach-title">
+      <div class="wrap approach-grid">
+        <div class="approach-left">
+          <p class="kicker mono"><span>03</span><em class="kl">Forward Deployed</em></p>
+          <h2 id="approach-title" class="section-title" data-split-words>Close to the problem. Close to production.</h2>
+          <p class="section-copy">My FDE mindset is about moving from ambiguity to shipped software without losing sight of the business outcome.</p>
+          <blockquote class="quote spotlight">
+            <small class="mono">Operating principle</small>
+            <p>“Understand the problem deeply enough to build the right thing — then get it into the real world.”</p>
+          </blockquote>
+        </div>
+
+        <ol class="steps">
+          <li class="steps-line" aria-hidden="true"><span></span></li>
+          <li class="step"><span class="step-dot"></span><span class="step-num mono">01</span><div><h3>Understand</h3><p>Clarify the business problem, users, constraints and success criteria.</p></div></li>
+          <li class="step"><span class="step-dot"></span><span class="step-num mono">02</span><div><h3>Investigate</h3><p>Map existing workflows, APIs, data, systems and technical gaps.</p></div></li>
+          <li class="step"><span class="step-dot"></span><span class="step-num mono">03</span><div><h3>Design</h3><p>Translate findings into practical architecture and an execution plan.</p></div></li>
+          <li class="step"><span class="step-dot"></span><span class="step-num mono">04</span><div><h3>Build</h3><p>Move quickly from prototype to a maintainable production implementation.</p></div></li>
+          <li class="step"><span class="step-dot"></span><span class="step-num mono">05</span><div><h3>Integrate</h3><p>Connect AI, APIs, databases, business systems and third-party services.</p></div></li>
+          <li class="step"><span class="step-dot"></span><span class="step-num mono">06</span><div><h3>Deploy &amp; Improve</h3><p>Ship, observe, learn from real usage and iterate with feedback.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SECURITY LAB ============ -->
+    <section id="security" class="section security" aria-labelledby="security-title">
+      <div class="wrap">
+        <p class="kicker mono"><span>04</span><em class="kl">Security Lab</em></p>
+        <div class="sec-grid">
+          <div>
+            <h2 id="security-title" class="section-title sec-title">
+              <span class="sw">Build it.</span>
+              <span class="sw glitch" data-text="Break it.">Break it.</span>
+              <span class="sw c-mint">Secure it.</span>
+            </h2>
+            <p class="section-copy">Cybersecurity is becoming a deeper specialization in my engineering practice — especially where software, APIs, cloud and AI meet.</p>
+            <div class="pills">
+              <span class="pill">OWASP</span><span class="pill">API Security</span><span class="pill">Authentication</span><span class="pill">Authorization</span>
+              <span class="pill">Threat Modeling</span><span class="pill">Secure SDLC</span><span class="pill">AI Security</span><span class="pill">DevSecOps</span>
+            </div>
+            <div class="sec-cards">
+              <div class="sec-card" data-scramble-host data-reveal><span class="mono">01</span><h3 data-scramble>IDOR / BOLA</h3><p>Authorization boundaries and object-level access.</p></div>
+              <div class="sec-card" data-scramble-host data-reveal><span class="mono">02</span><h3 data-scramble>JWT &amp; Sessions</h3><p>Token handling, trust boundaries and session security.</p></div>
+              <div class="sec-card" data-scramble-host data-reveal><span class="mono">03</span><h3 data-scramble>Web &amp; API</h3><p>Injection, XSS, CSRF, SSRF and API abuse patterns.</p></div>
+              <div class="sec-card" data-scramble-host data-reveal><span class="mono">04</span><h3 data-scramble>AI Security</h3><p>Prompt injection, tool permissions and data exposure.</p></div>
+            </div>
+          </div>
+
+          <div class="window term" id="term" data-reveal>
+            <div class="win-bar"><i></i><i></i><i></i><span>nibras@uae: ~/security-lab</span><b class="win-live">● interactive</b></div>
+            <div class="term-body mono" id="term-body" data-lenis-prevent aria-live="polite"></div>
+            <form class="term-input mono" id="term-form" autocomplete="off">
+              <label for="term-input"><span class="c-cyan">nibras@uae</span><span class="c-dim">:~$</span></label>
+              <input id="term-input" type="text" spellcheck="false" autocapitalize="off" placeholder="type 'help' and press enter" aria-label="Terminal command" />
+            </form>
+            <div class="term-chips mono" aria-label="Quick commands">
+              <button type="button" data-cmd="help">help</button>
+              <button type="button" data-cmd="whoami">whoami</button>
+              <button type="button" data-cmd="projects">projects</button>
+              <button type="button" data-cmd="skills">skills</button>
+              <button type="button" data-cmd="hire">hire</button>
+              <button type="button" data-cmd="scan">scan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOLKIT ============ -->
+    <section class="section toolkit" aria-labelledby="toolkit-title">
+      <div class="wrap">
+        <p class="kicker mono"><span>05</span><em class="kl">Toolkit</em></p>
+        <h2 id="toolkit-title" class="section-title sm" data-split-words>What I build with.</h2>
+        <div class="tool-list">
+          <div class="tool-row" data-reveal><span class="tool-idx mono">01</span><h3>Languages</h3><p class="tool-items"><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>PHP</span><span>SQL</span><span>Bash</span></p></div>
+          <div class="tool-row" data-reveal><span class="tool-idx mono">02</span><h3>Frontend</h3><p class="tool-items"><span>React</span><span>Next.js</span><span>Vue.js</span><span>Tailwind CSS</span></p></div>
+          <div class="tool-row" data-reveal><span class="tool-idx mono">03</span><h3>Backend</h3><p class="tool-items"><span>Node.js</span><span>Express</span><span>Django</span><span>Laravel</span><span>REST APIs</span></p></div>
+          <div class="tool-row" data-reveal><span class="tool-idx mono">04</span><h3>AI</h3><p class="tool-items"><span>LLM APIs</span><span>LangChain</span><span>RAG</span><span>AI Agents</span><span>Vector Databases</span></p></div>
+          <div class="tool-row" data-reveal><span class="tool-idx mono">05</span><h3>Security</h3><p class="tool-items"><span>OWASP</span><span>AppSec</span><span>API Security</span><span>Secure SDLC</span><span>Threat Modeling</span></p></div>
+          <div class="tool-row" data-reveal><span class="tool-idx mono">06</span><h3>Cloud &amp; DevOps</h3><p class="tool-items"><span>AWS</span><span>Docker</span><span>GitHub Actions</span><span>CI/CD</span><span>Redis</span><span>Nginx</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="kicker mono"><span>06</span><em class="kl">Contact</em></p>
+        <h2 id="contact-title" class="contact-title" aria-label="Have a problem worth solving?">
+          <span class="line"><span class="line-inner" data-split>Have a problem</span></span>
+          <span class="line"><span class="line-inner" data-split data-grad>worth solving?</span></span>
+        </h2>
+        <p class="contact-lead">I'm open to <strong>full-time roles</strong> where I can build production software, AI systems and security-focused solutions that solve real business problems.</p>
+
+        <ul class="role-list mono" id="role-list" aria-label="Roles I'm open to"></ul>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary btn-xl js-email" href="mailto:nibrasofficial.dev@gmail.com?subject=Full-time%20opportunity" data-magnetic="0.25" data-sfx="click"><span class="roll" data-text="Start a conversation"><span>Start a conversation</span></span><span class="arrow">↗</span></a>
+          <button class="email-copy mono" id="copy-email" type="button" data-cursor="Copy" data-sfx="click">
+            <span class="js-email-text">nibrasofficial.dev@gmail.com</span><span class="copy-tag">copy</span>
+          </button>
+        </div>
+
+        <div class="contact-meta mono">
+          <div><span class="c-dim">Based in</span><span>Abu Dhabi, UAE</span></div>
+          <div><span class="c-dim">Local time</span><span><span class="js-clock">--:--</span> GST</span></div>
+          <div><span class="c-dim">Elsewhere</span><span><a href="https://github.com/NIBRAS19" target="_blank" rel="noreferrer" class="u-link js-github">GitHub ↗</a> &nbsp; <a href="https://www.linkedin.com/in/nibraskdev" target="_blank" rel="noreferrer" class="u-link js-linkedin">LinkedIn ↗</a></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top mono">
+        <div class="footer-status">
+          <span class="c-cyan">nibras@uae</span><span class="c-dim">:~$</span> <span>status --runtime</span>
+          <span class="footer-pill"><span class="status-dot"></span>OPEN TO FULL-TIME ROLES</span>
+        </div>
+        <button class="to-top" id="to-top" type="button" data-magnetic="0.25" data-sfx="click">
+          <span>Back to top</span><i class="to-top-icon">↑</i>
+        </button>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo" aria-label="Nibras — back to top">
+            <span class="logo-mark"><span>N</span></span>
+            <span class="logo-word">NIBRAS<span class="logo-caret">_</span></span>
+          </a>
+          <p class="footer-bio">Full-Stack Software, AI &amp; Security Engineer based in Abu Dhabi — building, deploying, integrating, and securing real-world software systems.</p>
+          <div class="footer-cycle mono">
+            <span>BUILD</span><i>→</i><span>DEPLOY</span><i>→</i><span>TEST</span><i>→</i><span class="c-red">BREAK</span><i>→</i><span class="c-mint">SECURE</span><i>→</i><span class="c-cyan">IMPROVE</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading mono">// 01 · Navigation</p>
+          <ul class="footer-links">
+            <li><a href="#about"><span class="mono">01</span><span>About</span></a></li>
+            <li><a href="#work"><span class="mono">02</span><span>Featured Work</span></a></li>
+            <li><a href="#approach"><span class="mono">03</span><span>FDE Approach</span></a></li>
+            <li><a href="#security"><span class="mono">04</span><span>Security Lab</span></a></li>
+            <li><a href="#contact"><span class="mono">05</span><span>Contact</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading mono">// 02 · Case Studies</p>
+          <ul class="footer-links">
+            <li><a href="case-study.html?p=secure-ai-agent-platform"><span>Secure AI Agent Platform</span><i class="arrow">↗</i></a></li>
+            <li><a href="case-study.html?p=api-security-scanner"><span>API Security Scanner</span><i class="arrow">↗</i></a></li>
+            <li><a href="case-study.html?p=secure-ci-cd-pipeline"><span>Secure CI/CD Pipeline</span><i class="arrow">↗</i></a></li>
+            <li><a href="case-study.html?p=business-automation-platform"><span>Business Automation Platform</span><i class="arrow">↗</i></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-heading mono">// 03 · Channels</p>
+          <ul class="footer-links">
+            <li><a href="mailto:nibrasofficial.dev@gmail.com" class="js-email"><span>nibrasofficial.dev@gmail.com</span><i class="arrow">↗</i></a></li>
+            <li><a href="https://github.com/NIBRAS19" target="_blank" rel="noreferrer" class="js-github"><span>GitHub · @NIBRAS19</span><i class="arrow">↗</i></a></li>
+            <li><a href="https://www.linkedin.com/in/nibraskdev" target="_blank" rel="noreferrer" class="js-linkedin"><span>LinkedIn Profile</span><i class="arrow">↗</i></a></li>
+            <li><a href="assets/Nibras-Resume.pdf" download class="js-resume"><span>Download Résumé (PDF)</span><i class="arrow">↓</i></a></li>
+          </ul>
+          <div class="footer-clock mono">
+            <span class="c-dim">LOCAL TIME</span>
+            <span>Abu Dhabi · <strong class="js-clock">--:--</strong> GST</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-word" aria-hidden="true" data-split>NIBRAS</div>
+
+      <div class="footer-bottom mono">
+        <span>© <span id="year"></span> Nibras · All rights reserved</span>
+        <span class="footer-telemetry"><i class="status-dot"></i>SECURITY CONTROLS: ENABLED</span>
+        <span>Built with HTML, CSS, GSAP &amp; Three.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
