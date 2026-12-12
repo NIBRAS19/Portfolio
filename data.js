@@ -5,7 +5,7 @@
    ===================================================================== */
 window.PORTFOLIO = {
   name: "Nibras",
-  email: "nibrasofficial.dev@gmail.com",
+  email: "nibrask.dev@gmail.com",
   location: "Abu Dhabi, UAE",
   timezone: "Asia/Dubai",
   siteUrl: "https://nibras19.github.io",
@@ -13,7 +13,7 @@ window.PORTFOLIO = {
 
   links: {
     github: "https://github.com/NIBRAS19",
-    linkedin: "https://www.linkedin.com/in/nibraskdev"
+    linkedin: "https://www.linkedin.com/in/nibras-k"
   },
 
   // Full-time roles you are open to
