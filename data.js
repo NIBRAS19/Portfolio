@@ -32,7 +32,7 @@ window.PORTFOLIO = {
       tags: ["AI Agents", "RAG", "Security Gateway", "RBAC"],
       links: {
         caseStudy: true,
-        github: "https://github.com/NIBRAS19/secure-ai-agent-platform"
+        github: "https://github.com/NIBRAS19/SentinelAI-Secure-Enterprise-AI-Copilot"
       },
       caseStudy: {
         year: "2026",
@@ -83,7 +83,7 @@ window.PORTFOLIO = {
       tags: ["OWASP", "APIs", "Python", "TypeScript"],
       links: {
         caseStudy: true,
-        github: "https://github.com/NIBRAS19/api-security-scanner"
+        github: "https://github.com/NIBRAS19/API-Sentinel-Developer-First-API-Security-SaaS-Platform"
       },
       caseStudy: {
         year: "2026",
@@ -185,7 +185,7 @@ window.PORTFOLIO = {
       tags: ["FDE", "Automation", "AI", "Integrations"],
       links: {
         caseStudy: true,
-        github: "https://github.com/NIBRAS19/business-automation-platform"
+        github: "https://github.com/NIBRAS19/FieldFlow-Multi-Tenant-Field-Service-Management-FSM-SaaS"
       },
       caseStudy: {
         year: "2026",
